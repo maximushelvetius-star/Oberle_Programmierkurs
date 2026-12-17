@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de-CH" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EDB PP Web-Frontends: Katzen, Bitcoin, Wetter, Ladestationen und Schweizer Karte.">
+  <title>Alltag · Web-Frontends</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="immersive.css">
+  <script defer src="vendor/jquery.min.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="vendor/highcharts.js"></script>
+  <script defer src="vendor/highcharts-accessibility.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="immersive">
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div><div class="starfield" aria-hidden="true"><i style="--x:7%;--y:11%;--delay:0s;--duration:12s"></i><i style="--x:44%;--y:34%;--delay:-1.7s;--duration:13s"></i><i style="--x:81%;--y:57%;--delay:-3.4s;--duration:14s"></i><i style="--x:18%;--y:80%;--delay:-5.1s;--duration:15s"></i><i style="--x:55%;--y:3%;--delay:-6.8s;--duration:16s"></i><i style="--x:92%;--y:26%;--delay:-8.5s;--duration:17s"></i><i style="--x:29%;--y:49%;--delay:-10.2s;--duration:18s"></i><i style="--x:66%;--y:72%;--delay:-11.9s;--duration:12s"></i><i style="--x:3%;--y:95%;--delay:-13.6s;--duration:13s"></i><i style="--x:40%;--y:18%;--delay:-15.299999999999999s;--duration:14s"></i><i style="--x:77%;--y:41%;--delay:-17s;--duration:15s"></i><i style="--x:14%;--y:64%;--delay:-18.7s;--duration:16s"></i><i style="--x:51%;--y:87%;--delay:-20.4s;--duration:17s"></i><i style="--x:88%;--y:10%;--delay:-22.099999999999998s;--duration:18s"></i><i style="--x:25%;--y:33%;--delay:-23.8s;--duration:12s"></i><i style="--x:62%;--y:56%;--delay:-25.5s;--duration:13s"></i><i style="--x:99%;--y:79%;--delay:-27.2s;--duration:14s"></i><i style="--x:36%;--y:2%;--delay:-28.9s;--duration:15s"></i><i style="--x:73%;--y:25%;--delay:-30.599999999999998s;--duration:16s"></i><i style="--x:10%;--y:48%;--delay:-32.3s;--duration:17s"></i></div><div class="page-grid" aria-hidden="true"></div><div id="scroll-progress" aria-hidden="true"></div>
+  <a href="#funktionen" class="visually-hidden-focusable p-3">Zum Inhalt</a>
+  <header class="site-header">
+    <nav class="container py-3 d-flex justify-content-between align-items-center gap-3" aria-label="Hauptnavigation">
+      <a href="#" class="brand text-decoration-none"><span class="brand-icon">a</span> alltag<span class="text-primary">/</span></a>
+      <div class="nav-links"><a href="#wetterbereich" class="nav-anchor">Wetter</a><a href="#kartenbereich" class="nav-anchor">Entdecken</a></div><div class="d-flex gap-2 nav-controls"><button id="motion-toggle" class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="false" aria-label="Animationen pausieren"><span aria-hidden="true">Ⅱ</span><span class="motion-label">Bewegung</span></button><a class="btn btn-sm btn-outline-secondary" href="wireframe.html">Wireframe</a><button id="theme-toggle" class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="false">Dunkelmodus</button></div>
+    </nav>
+  </header>
+  <main class="container py-5">
+    <section class="hero cinematic-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-enter"><span class="live-dot"></span> FÜR ALLES, WAS DICH BEWEGT.</p>
+        <h1 id="hero-title"><span class="title-line hero-enter">Dein Alltag.</span><span class="title-line title-outline hero-enter">Neu verbunden.</span></h1>
+        <p class="hero-description hero-enter">Ein Blick nach draussen. Ein Impuls für unterwegs.<br>Deine Welt ist voller Möglichkeiten. Entdecke sie.</p>
+        <div class="hero-actions hero-enter"><a class="btn btn-primary hero-cta magnetic" href="#funktionen"><span class="button-label">Deine Welt entdecken</span><span class="button-arrow" aria-hidden="true">↗</span></a><a class="hero-secondary" href="#wetterbereich">Zur Wetterprognose <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-meta hero-enter"><span><i></i> Wetter</span><span>Märkte</span><span>Mobilität</span><span>Und etwas Glück.</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="scene-depth">
+        <div class="orbital-halo"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="sphere-shell"><div class="sphere-grid"></div><div class="sphere-shine"></div><span class="sphere-word">a<span>↗</span></span><span class="sphere-coordinate">47° N / 08° E</span></div>
+        <div class="orbital-label orbital-label-top"><i></i> ZÜRICH, SCHWEIZ</div><div class="orbital-label orbital-label-bottom">DEINE WELT. IN BEWEGUNG.</div>
+        <div class="floating-token token-weather"><span class="token-icon">☀</span><div><small>DEIN AUSBLICK</small><strong>Alles ist möglich.</strong></div></div>
+        <div class="floating-token token-btc"><span>₿</span><small>NEUE PERSPEKTIVEN</small></div>
+        <span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span>
+      </div></div>
+      <a class="scroll-cue" href="#funktionen"><span class="scroll-line" aria-hidden="true"></span> SCROLL TO EXPLORE</a>
+    </section>
+    <nav class="module-strip" aria-label="Dashboard-Bereiche"><a href="#katzenbereich"><span>01</span> Katzenmoment <i>↗</i></a><a href="#bitcoinbereich"><span>02</span> Bitcoin <i>↗</i></a><a href="#wetterbereich"><span>03</span> Wetter <i>↗</i></a><a href="#ladebereich"><span>04</span> Ladestationen <i>↗</i></a><a href="#kartenbereich"><span>05</span> Karte <i>↗</i></a></nav>
+    <div class="section-heading"><div><p class="eyebrow">DEIN DAILY MIX</p><h2>Eine Seite. Fünf Perspektiven<span>.</span></h2></div><span class="section-counter">01 — 05 / EXPLORE</span></div>
+    <noscript><p class="alert alert-warning">Bitte JavaScript aktivieren, damit die Funktionen Daten laden können.</p></noscript>
+    <p id="dependency-error" class="alert alert-danger" hidden>Eine benötigte Bibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen und Seite neu laden.</p>
+    <div id="funktionen" class="row g-4 dashboard-grid">
+      <section id="katzenbereich" class="col-12 col-md-6" aria-labelledby="katze-titel"><article class="card h-100 reveal"><div class="card-body p-4 d-flex flex-column">
+        <span class="text-primary small fw-bold mb-3">01 / KLEINE PAUSE</span><h2 id="katze-titel" class="h4">Katzenmoment</h2><p class="text-body-secondary">Ein neues Bild bei jedem Klick.</p>
+        <div id="katze-ausgabe" class="preview cat-preview mb-3"><span><span class="empty-symbol">✳</span><span>Dein nächster Serotonin-Boost.<small>Eine Katze ist nur einen Klick entfernt.</small></span></span></div><button id="katze-laden" class="btn btn-primary align-self-start mt-auto" type="button">Katzenbild laden ↗</button><p id="katze-status" class="status small mt-3 mb-0" role="status">Quelle: The Cat API</p>
+      </div></article></section>
+      <section id="bitcoinbereich" class="col-12 col-md-6" aria-labelledby="bitcoin-titel"><article class="card h-100 reveal"><div class="card-body p-4 d-flex flex-column">
+        <span class="text-primary small fw-bold mb-3">02 / KURS GEFUNDEN</span><h2 id="bitcoin-titel" class="h4">Bitcoin im Blick</h2><p class="text-body-secondary">Ein Bitcoin, zwei Währungen.</p>
+        <div id="bitcoin-ausgabe" class="preview mb-3"><span class="bitcoin-ghost" aria-hidden="true">₿</span><span class="bitcoin-empty"><small>1 BITCOIN</small><strong>USD —</strong><span>CHF —</span></span></div><button id="bitcoin-laden" class="btn btn-primary align-self-start mt-auto" type="button">Bitcoin-Preis laden ↗</button><p id="bitcoin-status" class="status small mt-3 mb-0" role="status">Quelle: CoinGecko · Preise können verzögert sein.</p>
+      </div></article></section>
+      <section id="wetterbereich" class="col-12 weather-section" aria-labelledby="wetter-titel"><article class="card weather-card reveal"><div class="card-body p-4">
+        <span class="text-primary small fw-bold">03 / BLICK NACH DRAUSSEN</span><h2 id="wetter-titel" class="h4 mt-3">Wetter in Zürich</h2><p class="text-body-secondary">47.3769° N, 8.5417° E · heute und die nächsten fünf Tage.</p>
+        <div id="wetter-ausgabe" class="preview mb-3"><span>Temperatur, Tagesminimum, Tagesmaximum und Niederschlag erscheinen hier.</span></div>
+        <button id="wetter-laden" class="btn btn-primary" type="button">Wetter aktualisieren ↻</button><p id="wetter-status" class="status small mt-3 mb-0" role="status">Quelle: Open-Meteo</p>
+        <div class="forecast-heading"><div><p class="eyebrow">THE NEXT FIVE DAYS</p><h3>Was kommt da auf uns zu?</h3></div><span class="chart-legend"><i></i> Temperatur <i></i> Regen</span></div><div id="wetter-chart" class="weather-chart" aria-label="Temperatur- und Niederschlagsprognose für fünf Tage"><div class="chart-loading"><span class="loader"></span> Fünftagesprognose wird geladen …</div></div><div id="forecast-summary" class="forecast-summary"></div>
+      </div></article></section>
+      <section id="ladebereich" class="col-12 col-lg-5" aria-labelledby="ladestationen-titel"><article class="card h-100 reveal"><div class="card-body p-4">
+        <span class="text-primary small fw-bold">04 / UNTERWEGS MIT STROM</span><h2 id="ladestationen-titel" class="h4 mt-3">Dein nächster Ladestopp</h2><p class="text-body-secondary">Die fünf nächsten Standorte, nach Luftlinie sortiert. Ein Klick auf einen Treffer öffnet ihn auf der Karte.</p>
+        <button id="ladestationen-laden" class="btn btn-primary mb-3" type="button">Ab Winterthur suchen ↗</button>
+        <form id="plz-form"><label for="plz" class="form-label">Oder ab einer Schweizer PLZ</label><div class="input-group"><input id="plz" class="form-control" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="z. B. 8400" autocomplete="postal-code"><button id="plz-suchen" type="submit" class="btn btn-outline-secondary">PLZ suchen</button></div></form>
+        <p id="ladestationen-status" class="status small mt-3" role="status">Quelle: Bundesamt für Energie · keine Live-Belegungsanzeige.</p><div id="ladestationen-ausgabe"><p class="text-body-secondary"><span class="empty-stations" aria-hidden="true">↯</span> Bereit für deinen nächsten Ladestopp.</p></div>
+      </div></article></section>
+      <section id="kartenbereich" class="col-12 col-lg-7" aria-labelledby="karte-titel"><article class="card h-100 reveal"><div class="card-body p-4">
+        <span class="text-primary small fw-bold">05 / HIER GEHT’S LANG</span><h2 id="karte-titel" class="h4 mt-3">Die Schweiz entdecken</h2><p class="text-body-secondary">Winterthur als Startpunkt – oder suche deinen Ort.</p>
+        <button id="karte-laden" class="btn btn-primary mb-3" type="button">Karte von Winterthur ↗</button>
+        <form id="ort-form"><label for="ort" class="form-label">Ort in der Schweiz</label><div class="input-group"><input id="ort" class="form-control" required maxlength="100" placeholder="z. B. Bern" autocomplete="off"><button id="ort-suchen" class="btn btn-outline-secondary" type="submit">Ort suchen</button></div></form>
+        <p id="karte-status" class="status small mt-3" role="status">Kartendaten und Ortssuche: swisstopo / geo.admin.ch</p><div id="ort-treffer" class="mb-2"></div>
+        <div id="karte-ausgabe" class="map-shell"><div class="preview h-100"><span class="map-empty"><span>⌖</span>Dein nächstes Ziel wartet.<small>Winterthur laden oder einen Ort suchen.</small></span></div></div>
+      </div></article></section>
+    </div>
+  </main>
+  <footer class="container site-footer"><span class="brand">alltag/</span><span>Wetter, Karten und mehr für deinen Alltag.</span><span>EDB PP · WEB-FRONTENDS <a href="wireframe.html">Wireframe</a><a href="#">↑ Nach oben</a></span></footer>
+</body>
+</html>

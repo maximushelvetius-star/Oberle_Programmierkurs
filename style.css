@@ -1,0 +1,29 @@
+body { background: #eff4fa; color: #17253a; }
+header { background: #152c49; color: #fff; padding: 2.5rem clamp(1.25rem, 5vw, 3rem); }
+header p { margin: .8rem 0 0; color: #dbe8f8; }
+main { max-width: 800px; margin-inline: auto; }
+form { padding: clamp(1.25rem, 5vw, 3rem); }
+fieldset + fieldset { border-top: 1px solid #dce4ed; margin-top: 2rem; padding-top: 1.5rem; }
+legend { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+.form-label { font-weight: 600; }
+.form-control, .form-select { min-height: 2.75rem; }
+.form-check-input { width: 1.15em; height: 1.15em; }
+.form-select, .form-check-input, .form-check-label { cursor: pointer; }
+.form-select:hover, .form-check-input:hover { border-color: #155fa0; }
+.form-select:focus-visible, .form-check-input:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid #155fa0;
+  outline-offset: 3px;
+}
+a:hover { color: #193e75; text-decoration-thickness: 2px; }
+.form-control:user-invalid, .form-select:user-invalid, .form-check-input:user-invalid {
+  border-color: var(--bs-form-invalid-border-color);
+}
+.form-check-input:user-invalid + label { color: var(--bs-form-invalid-color); }
+textarea { resize: vertical; }
+.btn-primary:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary { transition: transform .18s ease, background-color .18s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover { transform: none; }
+}
